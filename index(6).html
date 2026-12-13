@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <title>Nada & Abdelrahman | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#d9bd83;--cream:#f4ead8;--muted:#c9bda9;--bg:#17130f}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Montserrat,Arial,sans-serif;min-height:100vh}
+    .page{min-height:100vh;position:relative;overflow:hidden;background:
+      radial-gradient(ellipse at 50% 15%,rgba(164,123,67,.18),transparent 42%),
+      radial-gradient(ellipse at 0% 100%,rgba(164,123,67,.12),transparent 35%),var(--bg)}
+    .grain{position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+    .frame{position:relative;width:min(760px,calc(100% - 30px));min-height:calc(100vh - 30px);margin:15px auto;border:1px solid rgba(217,189,131,.55);outline:1px solid rgba(217,189,131,.18);outline-offset:6px;padding:34px 22px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .corner{position:absolute;width:45px;height:45px;border-color:var(--gold);opacity:.85}
+    .tl{top:12px;left:12px;border-top:1px solid;border-left:1px solid}.tr{top:12px;right:12px;border-top:1px solid;border-right:1px solid}
+    .bl{bottom:12px;left:12px;border-bottom:1px solid;border-left:1px solid}.br{bottom:12px;right:12px;border-bottom:1px solid;border-right:1px solid}
+    .eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin:0 0 23px}
+    .monogram{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(48px,11vw,76px);line-height:1;margin:0 0 14px}
+    h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(43px,10vw,76px);line-height:.95;margin:0;color:var(--cream)}
+    h1 span{display:block;font-family:"Great Vibes",cursive;color:var(--gold);font-size:.78em;margin:8px 0}
+    .rule{width:92px;height:1px;background:var(--gold);margin:27px auto}
+    .invite-text{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.5;color:#e8dcc8;max-width:490px;margin:0 auto}
+    .date{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:24px 0 8px}
+    .time{font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--cream);margin:0}
+    .countdown{display:flex;gap:10px;justify-content:center;margin:27px 0 30px;flex-wrap:wrap}
+    .unit{width:76px;padding:11px 5px;border:1px solid rgba(217,189,131,.35);background:rgba(255,255,255,.025)}
+    .unit strong{display:block;font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:500;color:var(--gold);line-height:1.1}
+    .unit small{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-width:178px;padding:14px 19px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;background:transparent;font:500 10px Montserrat,sans-serif;letter-spacing:.19em;text-transform:uppercase;cursor:pointer;transition:.25s}
+    .btn.primary{background:var(--gold);color:#211a11}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px #0005}
+    .venue{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:27px 0 0}
+    .venue b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--cream);margin-top:7px}
+    .footer{font-size:9px;letter-spacing:.2em;color:#8e806c;margin-top:35px;text-transform:uppercase}
+    .welcome{position:fixed;z-index:5;inset:0;background:radial-gradient(ellipse at center,#3b2d1d 0%,#17130f 68%);display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .7s,visibility .7s}
+    .welcome.hidden{opacity:0;visibility:hidden}
+    .welcome-card{width:min(470px,100%);text-align:center;border:1px solid rgba(217,189,131,.65);padding:52px 25px 45px;position:relative}
+    .welcome-card:before,.welcome-card:after{content:"✦";position:absolute;color:var(--gold);font-size:19px;left:50%;transform:translateX(-50%)}
+    .welcome-card:before{top:18px}.welcome-card:after{bottom:15px}
+    .welcome-card p{color:var(--gold);font-size:9px;letter-spacing:.35em;text-transform:uppercase}
+    .welcome-card h2{font:400 clamp(42px,10vw,62px)/1.1 "Great Vibes",cursive;color:var(--cream);margin:18px 0 28px}
+    .welcome-card button{background:var(--gold);border:0;padding:15px 28px;color:#211a11;font:600 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+    .music-note{margin-top:14px;color:#b6a58a;font-size:10px;letter-spacing:.08em}
+    @media(max-width:420px){.frame{padding:28px 16px}.eyebrow{letter-spacing:.25em}.invite-text{font-size:20px}.unit{width:68px}.btn{min-width:155px}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="grain"></div>
+    <main class="frame">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="eyebrow">Together with their families</p>
+      <p class="monogram">N & A</p>
+      <h1>Nada <span>&</span> Abdelrahman</h1>
+      <div class="rule"></div>
+      <p class="invite-text">With joy in their hearts, they invite you to celebrate the beginning of their forever.</p>
+      <p class="date">Thursday · 17 December 2026</p>
+      <p class="time">At 7:00 in the evening</p>
+      <section class="countdown" aria-label="Countdown">
+        <div class="unit"><strong id="days">00</strong><small>Days</small></div>
+        <div class="unit"><strong id="hours">00</strong><small>Hours</small></div>
+        <div class="unit"><strong id="minutes">00</strong><small>Minutes</small></div>
+        <div class="unit"><strong id="seconds">00</strong><small>Seconds</small></div>
+      </section>
+      <div class="actions">
+        <a class="btn primary" href="https://maps.app.goo.gl/TEzM81iocBFoJ8TCA" target="_blank" rel="noopener">View Location</a>
+        <button class="btn" id="musicButton" type="button">Pause Music</button>
+      </div>
+      <p class="venue">The celebration will be held at<b>The Bride's Home</b></p>
+      <p class="footer">A day to remember · A love to last forever</p>
+    </main>
+  </div>
+
+  <div class="welcome" id="welcome">
+    <div class="welcome-card">
+      <p>You are warmly invited to</p>
+      <h2>Nada & Abdelrahman</h2>
+      <button id="openInvite" type="button">Open Invitation</button>
+      <div class="music-note">♪ A little music for a beautiful moment</div>
+    </div>
+  </div>
+
+  <audio id="weddingMusic" src="music.mp3" loop preload="auto"></audio>
+  <script>
+    const eventDate = new Date("2026-12-17T19:00:00+02:00").getTime();
+    const ids = ["days","hours","minutes","seconds"];
+    function updateCountdown(){
+      let distance = eventDate - Date.now();
+      if(distance < 0) distance = 0;
+      const values = [
+        Math.floor(distance / 86400000),
+        Math.floor((distance % 86400000) / 3600000),
+        Math.floor((distance % 3600000) / 60000),
+        Math.floor((distance % 60000) / 1000)
+      ];
+      ids.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,"0"));
+    }
+    updateCountdown(); setInterval(updateCountdown,1000);
+
+    const audio = document.getElementById("weddingMusic");
+    const musicButton = document.getElementById("musicButton");
+    document.getElementById("openInvite").addEventListener("click", async ()=>{
+      document.getElementById("welcome").classList.add("hidden");
+      try { await audio.play(); musicButton.textContent="Pause Music"; }
+      catch(e){ musicButton.textContent="Play Music"; }
+    });
+    musicButton.addEventListener("click", async ()=>{
+      if(audio.paused){
+        try { await audio.play(); musicButton.textContent="Pause Music"; }
+        catch(e){ musicButton.textContent="Play Music"; }
+      }else{
+        audio.pause(); musicButton.textContent="Play Music";
+      }
+    });
+  </script>
+</body>
+</html>
