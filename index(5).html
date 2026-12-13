@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <meta name="description" content="A special day, a beautiful beginning. Join Nada and Abdelrahman.">
+  <title>Nada &amp; Abdelrahman | Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --green:#102c27; --green2:#1b4038; --gold:#d4b477; --cream:#f7f2e8; --muted:#c9c2b2; }
+    * { box-sizing:border-box; }
+    html { min-height:100%; }
+    body {
+      margin:0; min-height:100vh; padding:28px 16px;
+      display:grid; place-items:center; color:var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(212,180,119,.16), transparent 48%),
+        linear-gradient(145deg,#0b211d,#16372f 58%,#0b211d);
+      font-family:"DM Sans",sans-serif;
+    }
+    .page { width:min(100%,680px); position:relative; padding:clamp(30px,7vw,66px) clamp(20px,7vw,64px); text-align:center; overflow:hidden; border:1px solid rgba(212,180,119,.58); background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015)); box-shadow:0 30px 100px #0005; }
+    .page:before,.page:after { content:""; position:absolute; width:150px; height:150px; border:1px solid rgba(212,180,119,.25); transform:rotate(45deg); pointer-events:none; }
+    .page:before { top:-112px; left:-112px; } .page:after { bottom:-112px; right:-112px; }
+    .topline { color:var(--gold); font-size:10px; letter-spacing:.34em; text-transform:uppercase; }
+    .ornament { display:flex; align-items:center; justify-content:center; gap:13px; margin:25px auto 18px; color:var(--gold); }
+    .ornament:before,.ornament:after { content:""; width:58px; height:1px; background:linear-gradient(90deg,transparent,var(--gold)); }
+    .ornament:after { transform:scaleX(-1); }
+    .tiny-diamond { width:7px; height:7px; border:1px solid var(--gold); transform:rotate(45deg); }
+    h1 { margin:0; color:var(--cream); font:500 clamp(53px,12vw,88px)/.94 "Cormorant Garamond",Georgia,serif; letter-spacing:.015em; }
+    .amp { margin:12px 0; color:var(--gold); font:italic 34px "Cormorant Garamond",Georgia,serif; }
+    .intro { max-width:390px; margin:28px auto 30px; color:var(--muted); font:italic 18px/1.65 "Cormorant Garamond",Georgia,serif; }
+    .details { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:430px; margin:0 auto; }
+    .detail { padding:17px 10px; border-top:1px solid rgba(212,180,119,.42); border-bottom:1px solid rgba(212,180,119,.22); }
+    .label { display:block; margin-bottom:8px; color:var(--gold); font-size:9px; letter-spacing:.22em; text-transform:uppercase; }
+    .value { color:var(--cream); font:500 22px "Cormorant Garamond",Georgia,serif; }
+    .venue { margin-top:25px; }
+    .venue .value { font-size:25px; }
+    .location { display:inline-block; margin-top:22px; padding:13px 25px; color:var(--green); background:var(--gold); text-decoration:none; font-size:11px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; transition:transform .2s,background .2s; }
+    .location:hover { transform:translateY(-2px); background:#e4c991; }
+    .count-title { margin:38px 0 15px; color:var(--gold); font-size:9px; letter-spacing:.25em; text-transform:uppercase; }
+    .countdown { display:flex; justify-content:center; gap:clamp(12px,4vw,30px); }
+    .unit strong { display:block; color:var(--cream); font:500 clamp(26px,6vw,36px) "Cormorant Garamond",Georgia,serif; font-variant-numeric:tabular-nums; }
+    .unit span { display:block; margin-top:3px; color:var(--muted); font-size:8px; letter-spacing:.16em; text-transform:uppercase; }
+    .footer { margin-top:37px; color:var(--gold); font:italic 19px "Cormorant Garamond",Georgia,serif; }
+    .music { position:fixed; right:16px; bottom:16px; z-index:5; border:1px solid rgba(212,180,119,.7); border-radius:999px; padding:11px 16px; color:var(--cream); background:#102c27ee; font:500 11px "DM Sans",sans-serif; cursor:pointer; }
+    .welcome { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:22px; background:rgba(8,27,23,.97); transition:opacity .55s ease,visibility .55s ease; }
+    .welcome.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+    .welcome-card { width:min(100%,430px); padding:42px 25px; text-align:center; border:1px solid rgba(212,180,119,.65); background:linear-gradient(145deg,#173b33,#0d2823); box-shadow:0 25px 80px #0007; }
+    .welcome-card h2 { margin:20px 0 10px; color:var(--cream); font:500 clamp(39px,9vw,53px)/1.05 "Cormorant Garamond",Georgia,serif; }
+    .welcome-card p { margin:15px 0 25px; color:var(--muted); font:italic 17px/1.6 "Cormorant Garamond",Georgia,serif; }
+    .open { border:1px solid var(--gold); padding:13px 25px; color:var(--green); background:var(--gold); font:600 10px "DM Sans",sans-serif; letter-spacing:.15em; text-transform:uppercase; cursor:pointer; }
+    button:focus-visible,a:focus-visible { outline:3px solid white; outline-offset:4px; }
+    @media(max-width:420px) { body { padding:18px 12px; } .page { padding:32px 18px; } .details { gap:7px; } .detail { padding:14px 5px; } .value { font-size:20px; } .music { right:12px; bottom:12px; } }
+    @media(prefers-reduced-motion:reduce) { *,*:before,*:after { transition:none!important; } }
+  </style>
+</head>
+<body>
+  <section class="welcome" id="welcomeScreen" aria-label="Invitation welcome">
+    <div class="welcome-card">
+      <div class="topline">A day to remember</div>
+      <div class="ornament"><span class="tiny-diamond"></span></div>
+      <h2>Nada <span style="color:var(--gold)">&amp;</span><br>Abdelrahman</h2>
+      <p>A special day, a beautiful beginning.<br>You are warmly invited.</p>
+      <button class="open" id="openInvitation" type="button">Open Invitation</button>
+    </div>
+  </section>
+
+  <main class="page">
+    <div class="topline">Together with their families</div>
+    <div class="ornament"><span class="tiny-diamond"></span></div>
+    <h1>Nada</h1>
+    <div class="amp">&amp;</div>
+    <h1>Abdelrahman</h1>
+    <p class="intro">With joy in our hearts, we invite you to celebrate the beginning of our beautiful story.</p>
+
+    <div class="details">
+      <div class="detail"><span class="label">The Date</span><span class="value">17 December 2026</span></div>
+      <div class="detail"><span class="label">The Time</span><span class="value">7:00 PM</span></div>
+    </div>
+    <div class="venue">
+      <span class="label">The Location</span>
+      <div class="value">At The Bride's Home</div>
+      <a class="location" href="https://maps.app.goo.gl/TEzM81iocBFoJ8TCA" target="_blank" rel="noopener noreferrer">View Location</a>
+    </div>
+
+    <div class="count-title" id="countdownTitle">Counting down to our day</div>
+    <div class="countdown" aria-live="polite">
+      <div class="unit"><strong id="days">--</strong><span>Days</span></div>
+      <div class="unit"><strong id="hours">--</strong><span>Hours</span></div>
+      <div class="unit"><strong id="minutes">--</strong><span>Minutes</span></div>
+      <div class="unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+    </div>
+    <div class="footer">We can't wait to celebrate with you</div>
+  </main>
+
+  <audio id="bgMusic" src="music.mp3" preload="none" loop></audio>
+  <button class="music" id="musicToggle" type="button">♫ Play Music</button>
+
+  <script>
+    const weddingDate = new Date("2026-12-17T19:00:00+02:00").getTime();
+    const music = document.getElementById("bgMusic");
+    const musicButton = document.getElementById("musicToggle");
+    const welcome = document.getElementById("welcomeScreen");
+
+    function updateCountdown() {
+      const remaining = Math.max(0, weddingDate - Date.now());
+      const values = [
+        Math.floor(remaining / 86400000),
+        Math.floor((remaining % 86400000) / 3600000),
+        Math.floor((remaining % 3600000) / 60000),
+        Math.floor((remaining % 60000) / 1000)
+      ];
+      ["days","hours","minutes","seconds"].forEach((id, i) => {
+        document.getElementById(id).textContent = String(values[i]).padStart(2,"0");
+      });
+      if (remaining === 0) document.getElementById("countdownTitle").textContent = "Today is the day!";
+    }
+
+    document.getElementById("openInvitation").addEventListener("click", async () => {
+      welcome.classList.add("hidden");
+      try {
+        await music.play();
+        musicButton.textContent = "♫ Pause Music";
+      } catch (error) {
+        musicButton.textContent = "♫ Play Music";
+      }
+    });
+
+    musicButton.addEventListener("click", async () => {
+      if (music.paused) {
+        try {
+          await music.play();
+          musicButton.textContent = "♫ Pause Music";
+        } catch (error) {
+          musicButton.textContent = "♫ Music Unavailable";
+        }
+      } else {
+        music.pause();
+        musicButton.textContent = "♫ Play Music";
+      }
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
